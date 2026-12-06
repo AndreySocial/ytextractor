@@ -112,6 +112,63 @@ input.field:focus{border-color:var(--text)}
 .settings input{width:100%;font-family:var(--mono)}
 .settings .row{margin-top:10px}
 .hidden{display:none!important}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 20px;overflow-x:auto}
+.tab{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;margin-bottom:-1px;font-size:14px;font-weight:600;
+  color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--text);border-bottom-color:var(--text)}
+.badge{background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:11px;padding:1px 7px;font-variant-numeric:tabular-nums}
+
+/* ---------- download page ---------- */
+.dl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dl-head h2{font-size:18px;margin:0 auto 0 0;letter-spacing:-.01em}
+.conn{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.conn i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted)}
+.conn.on{color:var(--text);border-color:var(--text)}
+.conn.on i{background:var(--text);border-color:var(--text);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--text) 18%,transparent)}}
+.dl-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:7px 13px;font-weight:600}
+.seg button:hover{background:var(--line)}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.seg .sep{width:1px;background:var(--line);margin:5px 4px}
+.qhint{font-size:12px;color:var(--muted);margin:8px 2px 0}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+.chk input{accent-color:var(--text);width:15px;height:15px;margin:0}
+.dl-setup.flash{border-color:var(--text);box-shadow:0 0 0 2px var(--text)}
+.dl-setup{transition:border-color .2s,box-shadow .2s;margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:12px 16px}
+.dl-setup ol{margin:0;padding-left:20px;display:grid;gap:9px;font-size:14px}
+.dl-setup .row{margin-top:6px}
+.dl-setup .tip{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+code{font-family:var(--mono);font-size:12.5px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+.warnbox{font-size:13px;border:1px dashed var(--text);border-radius:8px;padding:8px 12px;margin-top:12px}
+.dl-sum{font-size:13px;color:var(--muted);margin:14px 2px 8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dl-sum b{color:var(--text)}
+.dl-list{display:grid;gap:8px}
+#dlEmpty{grid-column:auto}
+.dj{display:flex;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.dj img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--surface2);flex:none}
+.dj-info{flex:1;min-width:0}
+.dj-title{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dj.done .dj-title{cursor:pointer}
+.dj.done .dj-title:hover{text-decoration:underline}
+.dj-sub{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.dj.error .dj-sub{color:var(--text);white-space:normal}
+.dj-bar{height:4px;background:var(--surface2);border-radius:2px;margin-top:7px;overflow:hidden}
+.dj-bar i{display:block;height:100%;width:0;background:var(--text);transition:width .5s}
+.dj.busy .dj-bar i{width:100%!important;background:repeating-linear-gradient(90deg,var(--text) 0 14px,var(--line) 14px 28px);background-size:200% 100%;animation:sk 1.4s linear infinite}
+.dj.cancelled,.dj.error{opacity:.75}
+.dj-acts{display:flex;gap:4px;flex:none}
+.dj-acts button{padding:5px 10px;font-size:12px}
+.vc .avail{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vc .avail:empty{display:none}
+button.dlv{font-weight:600;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-variant-numeric:tabular-nums}
+button.dlv:hover{border-color:var(--accent);opacity:.9}
+button.dlv.busy,button.dlv.done{background:var(--surface2);color:var(--text);border-color:var(--line)}
+@media (max-width:620px){.dj img{width:72px}.seg button{padding:6px 10px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);
   padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
@@ -123,11 +180,18 @@ input.field:focus{border-color:var(--text)}
     <div class="logo"></div>
     <div class="grow">
       <h1>YT Extractor</h1>
-      <p>Название, превью 16:9, описание и субтитры YouTube-видео через официальный API</p>
+      <p id="subtitle">Название, превью 16:9, описание и субтитры YouTube-видео</p>
     </div>
     <button class="icon" id="theme" title="Сменить тему">◐</button>
   </header>
 
+  <nav class="tabs" role="tablist">
+    <a href="#info" class="tab on" data-tab="info" role="tab">🎬 Видео-инфо</a>
+    <a href="#download" class="tab" data-tab="download" role="tab">⬇ Скачивание видео <span class="badge hidden" id="tabBadge"></span></a>
+  </nav>
+
+  <!-- ===================== раздел 1: информация о видео ===================== -->
+  <div class="page" id="page-info">
   <form class="search" id="form">
     <textarea id="url" rows="2" placeholder="Вставь одну или сколько угодно ссылок — через пробел, запятую или с новой строки" autocomplete="off" spellcheck="false"></textarea>
     <button class="primary" id="go" type="submit">Получить</button>
@@ -162,8 +226,570 @@ input.field:focus{border-color:var(--text)}
       <button id="sReset">Вернуть ключ из файла</button>
     </div>
   </details>
+  </div>
+
+  <!-- ===================== раздел 2: скачивание видео ===================== -->
+  <div class="page hidden" id="page-download">
+    <div class="dl-head">
+      <h2>Скачать видео с YouTube</h2>
+      <span class="conn" id="conn"><i></i><span>Ищу помощник…</span></span>
+    </div>
+
+    <form class="search" id="dlForm">
+      <textarea id="dlUrl" rows="2" placeholder="Вставь ссылки на видео: одну или сразу много, через пробел или с новой строки" autocomplete="off" spellcheck="false"></textarea>
+      <button class="primary" type="submit">⬇ Скачать</button>
+    </form>
+    <p class="hint">Вставил ссылки — скачивание начнётся сразу. Ctrl+Enter — отправить вручную.</p>
+
+    <div class="dl-controls">
+      <div class="seg" id="quality" role="radiogroup" aria-label="Качество"></div>
+    </div>
+    <p class="qhint" id="qhint"></p>
+
+    <div class="dl-setup hidden" id="dlSetup">
+      <ol>
+        <li>Браузер сам не умеет скачивать видео с YouTube, поэтому качает маленький помощник на твоём компьютере. Нужен Python 3.9+ с <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="color:var(--text)">python.org</a>. При установке на Windows поставь галочку «Add python.exe to PATH».</li>
+        <li>Скачай два файла и положи их в одну папку:
+          <div class="row"><button id="getPy">⬇ ytx_helper.py</button><button id="getBat">⬇ start.bat (Windows)</button></div></li>
+        <li>Запусти <b>start.bat</b>. На Mac и Linux: <code>python3 ytx_helper.py</code>. Первый запуск сам поставит yt-dlp, ffmpeg и deno (около минуты). Окно не закрывай.</li>
+        <li>Эта страница подключится сама. Если браузер спросит про доступ к устройствам в локальной сети, нажми «Разрешить».</li>
+      </ol>
+      <p class="tip">YouTube пишет «подтвердите, что вы не бот» или видео 18+? Запусти помощник с входом из браузера: <code>start.bat --cookies chrome</code> (или edge, firefox). Другая папка для видео: <code>--dir "D:\Видео"</code>.</p>
+    </div>
+    <div id="dlWarn"></div>
+
+    <div class="toolbar">
+      <span class="count" id="dlCount">Загрузки</span>
+      <button id="dlAll" title="Скачать все видео из раздела «Видео-инфо»">⬇ Все из «Видео-инфо»</button>
+      <button id="dlOpen">📂 Открыть папку</button>
+      <button id="dlClear" class="ghost">Убрать завершённые</button>
+    </div>
+    <div class="dl-sum" id="dlSum"></div>
+    <div class="dl-list" id="dlList"></div>
+    <div class="placeholder" id="dlEmpty">Здесь появятся загрузки: прогресс, скорость и сколько осталось.</div>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
+
+<!-- помощник для скачивания: кнопка «⬇ ytx_helper.py» отдаёт этот текст файлом -->
+<script type="text/plain" id="helperPy">
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+YT Extractor — помощник для скачивания видео.
+
+Запуск:  python ytx_helper.py            (Windows: двойной клик по start.bat)
+Опции:   --dir ПАПКА        куда сохранять (по умолчанию Загрузки/YT Extractor)
+         --parallel N       сколько видео качать одновременно (по умолчанию 3)
+         --cookies chrome   брать вход в YouTube из браузера (chrome/edge/firefox/brave/opera)
+         --port 8765        порт (менять не нужно)
+
+Окно не закрывай, пока качаешь: сайт YT Extractor управляет помощником через него.
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import sysconfig
+import threading
+import time
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+VERSION = '1.0'
+ID_RE = re.compile(r'^[\w-]{11}$')
+QUALITIES = ('2160', '1440', '1080', '720', '480', 'mp3', 'm4a')
+
+try:
+    sys.stdout.reconfigure(errors='replace')
+except Exception:
+    pass
+
+
+def say(*a):
+    print(time.strftime('[%H:%M:%S]'), *a, flush=True)
+
+
+# ---------------------------------------------------------------- установка
+def pip(*args):
+    cmd = [sys.executable, '-m', 'pip', 'install', '-U', '--disable-pip-version-check', *args]
+    r = subprocess.call(cmd)
+    if r != 0:  # без прав на системный Python — ставим пользователю
+        subprocess.call(cmd + ['--user'])
+
+
+def pkg_version(name):
+    try:
+        from importlib.metadata import version
+        return version(name)
+    except Exception:
+        return None
+
+
+def ensure_packages():
+    need = []
+    v = pkg_version('yt-dlp')
+    if not v or not pkg_version('yt-dlp-ejs'):
+        need.append('yt-dlp[default]')
+    else:
+        try:
+            d = datetime.date(*map(int, v.split('.')[:3]))
+            if (datetime.date.today() - d).days > 21:  # YouTube часто меняется — держим yt-dlp свежим
+                say(f'yt-dlp {v} устарел, обновляю…')
+                need.append('yt-dlp[default]')
+        except Exception:
+            pass
+    if not find_deno() and not shutil.which('node'):
+        need.append('deno')
+    if not shutil.which('ffmpeg') and not pkg_version('imageio-ffmpeg'):
+        need.append('imageio-ffmpeg')
+    if need:
+        say('Ставлю/обновляю:', ', '.join(need), '(один раз, ~1 минута)')
+        pip(*need)
+
+
+def script_dirs():
+    dirs = []
+    for scheme in (None, f'{os.name}_user'):
+        try:
+            dirs.append(sysconfig.get_path('scripts', scheme) if scheme else sysconfig.get_path('scripts'))
+        except Exception:
+            pass
+    return [d for d in dirs if d]
+
+
+def find_deno():
+    p = shutil.which('deno')
+    if p:
+        return p
+    exe = 'deno.exe' if os.name == 'nt' else 'deno'
+    for d in script_dirs():
+        c = os.path.join(d, exe)
+        if os.path.isfile(c):
+            return c
+    try:
+        import deno  # пакет с PyPI
+        for attr in ('find_deno_bin', 'get_deno_bin', 'deno_bin'):
+            f = getattr(deno, attr, None)
+            if callable(f):
+                c = f()
+                if c and os.path.isfile(c):
+                    return c
+    except Exception:
+        pass
+    return None
+
+
+def find_ffmpeg():
+    p = shutil.which('ffmpeg')
+    if p:
+        return p
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
+# ---------------------------------------------------------------- настройки
+ap = argparse.ArgumentParser(description='YT Extractor helper')
+ap.add_argument('--dir', default=os.path.join(os.path.expanduser('~'), 'Downloads', 'YT Extractor'))
+ap.add_argument('--parallel', type=int, default=3)
+ap.add_argument('--cookies', default=None, help='chrome / edge / firefox / brave / opera')
+ap.add_argument('--port', type=int, default=8765)
+ap.add_argument('--no-update', action='store_true')
+ARGS = ap.parse_args()
+
+if not ARGS.no_update:
+    ensure_packages()
+
+try:
+    import yt_dlp
+    from yt_dlp.utils import DownloadCancelled, DownloadError
+except ImportError:
+    print('\nНе получилось установить yt-dlp. Выполни вручную:\n'
+          f'  "{sys.executable}" -m pip install -U "yt-dlp[default]" deno imageio-ffmpeg\n')
+    input('Enter — выход')
+    sys.exit(1)
+
+DIR = os.path.abspath(os.path.expanduser(ARGS.dir))
+os.makedirs(DIR, exist_ok=True)
+FFMPEG = find_ffmpeg()
+DENO = find_deno()
+JS_RUNTIMES = {'deno': {'path': DENO} if DENO else {}, 'node': {}}
+
+BASE_OPTS = {
+    'quiet': True,
+    'no_warnings': True,
+    'noprogress': True,
+    'noplaylist': True,
+    'windowsfilenames': True,
+    'js_runtimes': JS_RUNTIMES,
+    'retries': 10,
+    'fragment_retries': 10,
+    'concurrent_fragment_downloads': 8,  # несколько кусков одновременно
+    'http_chunk_size': 10 * 1024 * 1024,  # кусками по 10 МБ — YouTube меньше режет скорость
+    'socket_timeout': 20,
+}
+if FFMPEG:
+    BASE_OPTS['ffmpeg_location'] = FFMPEG
+if ARGS.cookies:
+    BASE_OPTS['cookiesfrombrowser'] = (ARGS.cookies.lower(),)
+
+
+def fmt_selector(q):
+    if q in ('mp3', 'm4a'):
+        return 'ba[ext=m4a]/ba/b'
+    h = int(q)
+    if h <= 1080:
+        # H.264 + AAC — открывается везде (Windows, телефоны, монтажки)
+        return (f'bv*[height<={h}][vcodec^=avc1]+ba[ext=m4a]/'
+                f'bv*[height<={h}][ext=mp4]+ba[ext=m4a]/'
+                f'bv*[height<={h}]+ba/b[height<={h}]/b')
+    # 1440p и 4K на YouTube есть только в VP9/AV1
+    return f'bv*[height<={h}]+ba[ext=m4a]/bv*[height<={h}]+ba/b[height<={h}]/b'
+
+
+def nice_error(e):
+    s = re.sub(r'^ERROR:\s*(\[[^\]]+\]\s*)?([\w-]{11}:\s*)?', '', str(e)).strip()
+    low = s.lower()
+    if 'not a bot' in low or 'sign in to confirm' in low and 'bot' in low:
+        return 'YouTube просит вход. Запусти помощник с --cookies chrome (или edge/firefox)'
+    if 'confirm your age' in low or 'age-restricted' in low:
+        return 'Видео 18+: нужен вход. Запусти помощник с --cookies chrome'
+    if 'private video' in low:
+        return 'Видео закрытое'
+    if 'members' in low and 'only' in low:
+        return 'Видео только для спонсоров канала'
+    if 'unavailable' in low:
+        return 'Видео недоступно или удалено'
+    if 'ffmpeg' in low and ('not found' in low or 'not installed' in low):
+        return 'Не найден ffmpeg — перезапусти помощник, он поставит его сам'
+    if 'requested format is not available' in low:
+        return 'Такого качества нет у этого видео'
+    return s[:300] or 'Неизвестная ошибка'
+
+
+# ---------------------------------------------------------------- задачи
+jobs = {}
+order = []
+lock = threading.Lock()
+slots = threading.Semaphore(max(1, ARGS.parallel))
+info_slots = threading.Semaphore(2)
+info_cache = {}
+
+
+def public(j):
+    return {k: j[k] for k in ('id', 'vid', 'q', 'title', 'status', 'pct', 'speed', 'eta', 'total',
+                              'done', 'file', 'size', 'error', 'created', 'finished')}
+
+
+def new_job(vid, q):
+    with lock:
+        for jid in order:
+            j = jobs[jid]
+            if j['vid'] == vid and j['q'] == q and j['status'] in ('queued', 'starting', 'downloading', 'merging', 'converting'):
+                return j
+        for jid in list(order):  # повтор: убираем старую строку с ошибкой/отменой
+            o = jobs[jid]
+            if o['vid'] == vid and o['q'] == q and o['status'] in ('error', 'cancelled'):
+                order.remove(jid)
+                jobs.pop(jid, None)
+        j = dict(id=uuid.uuid4().hex[:10], vid=vid, q=q, title='', status='queued', pct=0.0, speed=0, eta=None,
+                 total=0, done=0, file='', path='', size=0, error='', cancel=False,
+                 created=time.time(), finished=None)
+        jobs[j['id']] = j
+        order.append(j['id'])
+    threading.Thread(target=run_job, args=(j,), daemon=True).start()
+    return j
+
+
+def run_job(j):
+    with slots:
+        if j['cancel']:
+            j['status'] = 'cancelled'
+            j['finished'] = time.time()
+            return
+        j['status'] = 'starting'
+        audio = j['q'] in ('mp3', 'm4a')
+        parts = {}
+        expected = [0]
+        last_pp = {'path': ''}
+
+        def hook(d):
+            if j['cancel']:
+                raise DownloadCancelled('cancelled')
+            fn = d.get('filename') or ''
+            if d['status'] == 'downloading':
+                j['status'] = 'downloading'
+                tot = d.get('total_bytes') or d.get('total_bytes_estimate') or 0
+                parts[fn] = [d.get('downloaded_bytes') or 0, tot]
+            elif d['status'] == 'finished':
+                b = d.get('total_bytes') or d.get('downloaded_bytes') or 0
+                parts[fn] = [b, b]
+            done = sum(p[0] for p in parts.values())
+            total = max(expected[0], sum(p[1] for p in parts.values()))
+            j['done'], j['total'] = done, total
+            if total:
+                j['pct'] = min(0.99, done / total)
+            sp = d.get('speed') or 0
+            j['speed'] = sp
+            j['eta'] = (total - done) / sp if sp and total > done else None
+
+        def pphook(d):
+            if j['cancel']:
+                raise DownloadCancelled('cancelled')
+            name = d.get('postprocessor') or ''
+            if d['status'] == 'started':
+                if name == 'Merger':
+                    j['status'] = 'merging'
+                elif name == 'ExtractAudio':
+                    j['status'] = 'converting'
+                j['speed'], j['eta'] = 0, None
+            elif d['status'] == 'finished':
+                p = (d.get('info_dict') or {}).get('filepath')
+                if p:
+                    last_pp['path'] = p
+
+        opts = dict(BASE_OPTS)
+        opts.update({
+            'format': fmt_selector(j['q']),
+            'outtmpl': os.path.join(DIR, '%(title).150B [%(id)s].%(ext)s'),
+            'progress_hooks': [hook],
+            'postprocessor_hooks': [pphook],
+        })
+        if j['q'] == 'mp3':
+            opts['postprocessors'] = [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '0'}]
+        elif not audio:
+            opts['merge_output_format'] = 'mp4'
+
+        url = 'https://www.youtube.com/watch?v=' + j['vid']
+        try:
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                info = ydl.extract_info(url, download=False)
+                j['title'] = info.get('title') or ''
+                fmts = info.get('requested_formats') or [info]
+                expected[0] = sum((f.get('filesize') or f.get('filesize_approx') or 0) for f in fmts)
+                j['total'] = expected[0]
+                say(f'⬇ {j["q"]}: {j["title"]}')
+                ydl.process_ie_result(info, download=True)
+                path = last_pp['path']
+                if not path or not os.path.exists(path):
+                    base = os.path.splitext(ydl.prepare_filename(info))[0]
+                    ext = 'mp3' if j['q'] == 'mp3' else ('m4a' if audio else 'mp4')
+                    for c in (base + '.' + ext, ydl.prepare_filename(info)):
+                        if os.path.exists(c):
+                            path = c
+                            break
+            j['path'] = path or ''
+            j['file'] = os.path.basename(path) if path else ''
+            j['size'] = os.path.getsize(path) if path and os.path.exists(path) else j['done']
+            j['pct'], j['speed'], j['eta'] = 1.0, 0, None
+            j['status'] = 'done'
+            say(f'✔ готово: {j["file"]}')
+        except DownloadCancelled:
+            j['status'] = 'cancelled'
+            j['speed'], j['eta'] = 0, None
+        except Exception as e:
+            if j['cancel']:
+                j['status'] = 'cancelled'
+            else:
+                j['status'] = 'error'
+                j['error'] = nice_error(e)
+                say(f'✖ {j["vid"]}: {j["error"]}')
+            j['speed'], j['eta'] = 0, None
+        finally:
+            j['finished'] = time.time()
+
+
+def get_info(vid):
+    if vid in info_cache:
+        return info_cache[vid]
+    with info_slots:
+        if vid in info_cache:
+            return info_cache[vid]
+        opts = dict(BASE_OPTS, skip_download=True)
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info('https://www.youtube.com/watch?v=' + vid, download=False, process=False)
+            info = ydl.sanitize_info(info)
+    fmts = info.get('formats') or []
+
+    def size(f):
+        return f.get('filesize') or f.get('filesize_approx') or 0
+
+    audio = [f for f in fmts if f.get('vcodec') == 'none' and f.get('acodec') not in (None, 'none')]
+    a_m4a = max((f for f in audio if f.get('ext') == 'm4a'), key=lambda f: f.get('abr') or 0, default=None)
+    a_best = max(audio, key=lambda f: f.get('abr') or 0, default=None)
+    video = [f for f in fmts if f.get('vcodec') not in (None, 'none') and f.get('height')]
+    heights = sorted({f['height'] for f in video}, reverse=True)
+    sizes = {}
+    for q in ('2160', '1440', '1080', '720', '480'):
+        h = int(q)
+        cand = [f for f in video if f['height'] <= h]
+        if not cand:
+            continue
+        top = max(f['height'] for f in cand)
+        cand = [f for f in cand if f['height'] == top]
+        if h <= 1080:
+            avc = [f for f in cand if str(f.get('vcodec', '')).startswith('avc1')]
+            cand = avc or cand
+        v = max(cand, key=lambda f: f.get('tbr') or 0)
+        a = a_m4a or a_best
+        sizes[q] = {'height': top, 'bytes': size(v) + (size(a) if a else 0)}
+    if a_m4a or a_best:
+        sizes['m4a'] = {'bytes': size(a_m4a or a_best)}
+        dur = info.get('duration') or 0
+        sizes['mp3'] = {'bytes': int(dur * 320000 / 8) if dur else 0}
+    res = {'id': vid, 'title': info.get('title'), 'duration': info.get('duration'),
+           'max_height': heights[0] if heights else 0, 'sizes': sizes}
+    info_cache[vid] = res
+    return res
+
+
+def reveal(path):
+    target = path if path and os.path.exists(path) else DIR
+    try:
+        if os.name == 'nt':
+            if os.path.isfile(target):
+                subprocess.Popen(['explorer', '/select,', os.path.normpath(target)])
+            else:
+                os.startfile(target)
+        elif sys.platform == 'darwin':
+            subprocess.Popen(['open', '-R', target] if os.path.isfile(target) else ['open', target])
+        else:
+            subprocess.Popen(['xdg-open', os.path.dirname(target) if os.path.isfile(target) else target])
+    except Exception as e:
+        say('Не открыл папку:', e)
+
+
+# ---------------------------------------------------------------- HTTP
+ALLOWED_HOSTS = {f'127.0.0.1:{ARGS.port}', f'localhost:{ARGS.port}'}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def _cors(self):
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.send_header('Access-Control-Allow-Private-Network', 'true')
+        self.send_header('Access-Control-Max-Age', '600')
+        self.send_header('Cache-Control', 'no-store')
+
+    def _send(self, code, obj):
+        b = json.dumps(obj, ensure_ascii=False).encode('utf-8')
+        self.send_response(code)
+        self._cors()
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Length', str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
+    def _host_ok(self):
+        # защита от подмены DNS: принимаем только запросы на 127.0.0.1/localhost
+        if self.headers.get('Host', '') in ALLOWED_HOSTS:
+            return True
+        self._send(403, {'error': 'bad host'})
+        return False
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self._cors()
+        self.end_headers()
+
+    def do_GET(self):
+        if not self._host_ok():
+            return
+        u = urlparse(self.path)
+        if u.path == '/ping':
+            return self._send(200, {'ok': True, 'app': 'ytx-helper', 'version': VERSION,
+                                    'ytdlp': yt_dlp.version.__version__, 'ffmpeg': bool(FFMPEG),
+                                    'js': bool(DENO or shutil.which('node')), 'dir': DIR,
+                                    'parallel': ARGS.parallel, 'cookies': ARGS.cookies or ''})
+        if u.path == '/jobs':
+            with lock:
+                return self._send(200, {'jobs': [public(jobs[i]) for i in order]})
+        if u.path == '/info':
+            vid = (parse_qs(u.query).get('id') or [''])[0]
+            if not ID_RE.match(vid):
+                return self._send(400, {'error': 'bad id'})
+            try:
+                return self._send(200, get_info(vid))
+            except Exception as e:
+                return self._send(200, {'id': vid, 'error': nice_error(e)})
+        self._send(404, {'error': 'not found'})
+
+    def do_POST(self):
+        if not self._host_ok():
+            return
+        try:
+            n = int(self.headers.get('Content-Length') or 0)
+            body = json.loads(self.rfile.read(min(n, 65536)) or b'{}')
+        except Exception:
+            return self._send(400, {'error': 'bad json'})
+        p = urlparse(self.path).path
+        if p == '/download':
+            items = body.get('items') or [{'id': body.get('id'), 'q': body.get('q')}]
+            out = []
+            for it in items[:200]:
+                vid, q = str(it.get('id') or ''), str(it.get('q') or '1080')
+                if ID_RE.match(vid) and q in QUALITIES:
+                    out.append(public(new_job(vid, q)))
+            return self._send(200, {'jobs': out})
+        if p == '/cancel':
+            j = jobs.get(str(body.get('job')))
+            if j:
+                j['cancel'] = True
+            return self._send(200, {'ok': bool(j)})
+        if p == '/clear':
+            with lock:
+                for jid in list(order):
+                    if jobs[jid]['status'] in ('done', 'error', 'cancelled'):
+                        order.remove(jid)
+                        jobs.pop(jid, None)
+            return self._send(200, {'ok': True})
+        if p == '/open':
+            j = jobs.get(str(body.get('job') or ''))
+            reveal(j['path'] if j else '')
+            return self._send(200, {'ok': True})
+        self._send(404, {'error': 'not found'})
+
+
+def main():
+    try:
+        srv = ThreadingHTTPServer(('127.0.0.1', ARGS.port), Handler)
+    except OSError:
+        print(f'\nПорт {ARGS.port} занят — похоже, помощник уже запущен в другом окне.\n')
+        input('Enter — выход')
+        return
+    srv.daemon_threads = True
+    print()
+    print('  YT Extractor — помощник для скачивания запущен')
+    print('  ───────────────────────────────────────────────')
+    print(f'  Папка:     {DIR}')
+    print(f'  yt-dlp:    {yt_dlp.version.__version__}')
+    print(f'  ffmpeg:    {"есть" if FFMPEG else "НЕТ — 1080p не склеится, перезапусти помощник"}')
+    print(f'  JS-движок: {"deno" if DENO else ("node" if shutil.which("node") else "НЕТ — часть качеств может пропасть")}')
+    print(f'  Потоков:   {ARGS.parallel}' + (f'   Вход из браузера: {ARGS.cookies}' if ARGS.cookies else ''))
+    print()
+    print('  Открой сайт YT Extractor — он подключится сам. Не закрывай это окно.')
+    print()
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == '__main__':
+    main()
+</script>
 
 <script>
 (() => {
@@ -288,6 +914,7 @@ function renderHistory(){
       </div>
       <div class="acts">
         <button data-act="open" title="Добавить в сетку">＋</button>
+        <button data-act="dl" title="Скачать видео">⬇</button>
         <a class="btn" href="https://www.youtube.com/watch?v=${h.id}" target="_blank" rel="noopener" title="Открыть на YouTube">↗</a>
         <button data-act="del" title="Удалить из истории">×</button>
       </div></div>`;
@@ -298,6 +925,7 @@ $('#histList').onclick = e => {
   const b = e.target.closest('[data-act]'); if(!b) return;
   const id = b.closest('.hi').dataset.id;
   if(b.dataset.act === 'open'){ addMany([id]); window.scrollTo({top:0, behavior:'smooth'}); }
+  if(b.dataset.act === 'dl') startDownload([id]);
   if(b.dataset.act === 'del'){ history = history.filter(h => h.id !== id); saveHistory(); renderHistory(); }
 };
 $('#histSearch').oninput = renderHistory;
@@ -349,6 +977,7 @@ function makeCard(id){
     <div class="body">
       <h3><div class="skel" style="height:18px;width:90%"></div><div class="skel" style="height:18px;width:60%;margin-top:6px"></div></h3>
       <div class="meta"></div>
+      <div class="avail"></div>
       <div class="slot"></div>
     </div>`;
   const v = {id, el, title:'', tracks:[]};
@@ -369,8 +998,9 @@ function renderCard(v){
     el.querySelector('h3').textContent = v.title || v.id;
     el.querySelector('.meta').textContent = '';
     el.querySelector('.slot').innerHTML = `<div class="err">${esc(v.error)}</div>
-      <div class="row" style="margin-top:8px"><button data-act="retry">↻ Повторить</button>
+      <div class="row" style="margin-top:8px"><button data-act="dlVideo" class="dlv"></button><button data-act="retry">↻ Повторить</button>
       <a class="btn" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube ↗</a></div>`;
+    afterRender(v);
     return;
   }
   el.querySelector('h3').textContent = v.title || '—';
@@ -396,6 +1026,7 @@ function renderCard(v){
 
   el.querySelector('.slot').innerHTML = `
     <div class="row">
+      <button data-act="dlVideo" class="dlv"></button>
       <button data-act="dlThumb">⬇ Превью 16:9</button>
       <button data-act="copyTitle">Копировать название</button>
       <a class="btn" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube ↗</a>
@@ -403,6 +1034,7 @@ function renderCard(v){
     <details class="more"><summary>Описание</summary><div>${desc}</div></details>
     <details class="more"><summary>Субтитры${subCount}</summary><div>${subs}
       <p class="note">API показывает только языки. Текст: открой видео → «Показать текст видео» под описанием.</p></div></details>`;
+  afterRender(v);
 }
 
 $('#grid').onclick = e => {
@@ -410,6 +1042,7 @@ $('#grid').onclick = e => {
   const v = cards.get(b.closest('.vc').dataset.id); if(!v) return;
   switch(b.dataset.act){
     case 'remove': v.el.remove(); cards.delete(v.id); updateCount(); break;
+    case 'dlVideo': onCardDownload(v); break;
     case 'dlThumb': downloadThumb(v); break;
     case 'copyTitle': v.title && copy(v.title); break;
     case 'copyDesc': v.description && copy(v.description); break;
@@ -514,6 +1147,337 @@ function submit(){
 $('#form').onsubmit = e => { e.preventDefault(); submit(); };
 $('#url').addEventListener('keydown', e => { if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); submit(); } });
 $('#url').addEventListener('paste', () => setTimeout(() => { if(parseMany($('#url').value).length) submit(); }, 0));
+
+/* ---------- скачивание видео (через локальный помощник) ---------- */
+const HELPER = 'http://127.0.0.1:8765';
+const QL = {'2160':'4K', '1440':'1440p', '1080':'1080p', '720':'720p', '480':'480p', 'mp3':'MP3', 'm4a':'M4A'};
+const QHINT = {
+  '2160':'4K, MP4 (VP9/AV1). Максимум качества, большой файл. Старые плееры могут не открыть.',
+  '1440':'1440p, MP4 (VP9/AV1). Старые плееры могут не открыть.',
+  '1080':'1080p, MP4 (H.264 + AAC). Откроется на любом устройстве и в любой монтажке.',
+  '720':'720p, MP4 (H.264 + AAC). Лёгкий файл.',
+  '480':'480p, MP4 (H.264 + AAC). Самый лёгкий.',
+  'mp3':'Только звук, MP3 в максимальном качестве.',
+  'm4a':'Только звук, оригинал без перекодирования. Быстрее всего.'
+};
+const ACTIVE = new Set(['queued', 'starting', 'downloading', 'merging', 'converting']);
+let quality = store.get('ytx-q', '1080'); if(!QL[quality]) quality = '1080';
+const helper = {ok:false, info:null, jobs:[], timer:0, seen:false};
+const avail = new Map(), availQ = []; let availBusy = 0;
+
+function fmtBytes(b){
+  if(!b) return '0 Б';
+  const u = ['Б', 'КБ', 'МБ', 'ГБ']; let i = 0;
+  while(b >= 1024 && i < 3){ b /= 1024; i++; }
+  return (i >= 2 ? b.toFixed(b < 10 ? 1 : 0) : Math.round(b)) + ' ' + u[i];
+}
+function fmtEta(s){
+  s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = String(s % 60).padStart(2, '0');
+  return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${r}` : `${m}:${r}`;
+}
+async function hcall(path, body, ms = 6000){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+  try{
+    // text/plain — без лишнего предварительного запроса браузера
+    const init = body ? {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(body), signal:ctl.signal} : {signal:ctl.signal};
+    const r = await fetch(HELPER + path, init);
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+/* --- качество --- */
+function renderQuality(){
+  const order = ['2160', '1440', '1080', '720', '480', '|', 'mp3', 'm4a'];
+  $('#quality').innerHTML = order.map(q => q === '|' ? '<span class="sep"></span>' :
+    `<button type="button" role="radio" aria-checked="${q === quality}" class="${q === quality ? 'on' : ''}" data-q="${q}">${QL[q]}</button>`).join('');
+  $('#qhint').textContent = QHINT[quality];
+}
+$('#quality').onclick = e => {
+  const b = e.target.closest('[data-q]'); if(!b) return;
+  quality = b.dataset.q; store.set('ytx-q', quality);
+  renderQuality(); cards.forEach(v => { updateCardButton(v); renderAvail(v); });
+};
+/* --- разделы (всё в одной вкладке, без перезагрузки) --- */
+const TABS = {info:'Название, превью 16:9, описание и субтитры YouTube-видео',
+  download:'Скачивание видео в 1080p, 4K или только звук — прямо в папку на компьютере'};
+function showTab(name){
+  if(!TABS[name]) name = 'info';
+  document.querySelectorAll('.tab').forEach(t => { const on = t.dataset.tab === name; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+  $('#page-info').classList.toggle('hidden', name !== 'info');
+  $('#page-download').classList.toggle('hidden', name !== 'download');
+  $('#subtitle').textContent = TABS[name];
+  document.title = name === 'download' ? 'Скачивание — YT Extractor' : 'YT Extractor';
+  store.set('ytx-tab', name);
+}
+function goTab(name){
+  if(location.hash !== '#' + name) location.hash = name; else showTab(name);
+  window.scrollTo({top:0});
+}
+window.addEventListener('hashchange', () => { showTab(location.hash.slice(1)); window.scrollTo({top:0}); });
+
+/* --- своё поле ссылок в разделе скачивания --- */
+function dlSubmit(){
+  const ids = parseMany($('#dlUrl').value);
+  if(!ids.length) return toast('Не нашёл ни одной ссылки YouTube');
+  ids.forEach(histTouch); saveHistory(); renderHistory();
+  $('#dlUrl').value = '';
+  startDownload(ids);
+}
+$('#dlForm').onsubmit = e => { e.preventDefault(); dlSubmit(); };
+$('#dlUrl').addEventListener('keydown', e => { if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); dlSubmit(); } });
+$('#dlUrl').addEventListener('paste', () => setTimeout(() => { if(parseMany($('#dlUrl').value).length) dlSubmit(); }, 0));
+
+/* --- задачи --- */
+function jobFor(vid, q){ let r = null; for(const j of helper.jobs) if(j.vid === vid && j.q === q) r = j; return r; }
+function hasJob(vid, q){ const j = jobFor(vid, q); return !!j && (ACTIVE.has(j.status) || j.status === 'done'); }
+function titleOf(vid, j){
+  const v = cards.get(vid); const h = history.find(h => h.id === vid);
+  return (j && j.title) || (v && v.title) || (h && h.title) || vid;
+}
+let pending = [];   // ссылки, вставленные до запуска помощника
+function showSetup(msg){
+  goTab('download');
+  const p = $('#dlSetup');
+  p.classList.add('flash'); setTimeout(() => p.classList.remove('flash'), 1400);
+  toast(msg || 'Сначала запусти помощник, инструкция ниже');
+}
+async function startDownload(ids, opts = {}){
+  if(!ids.length) return;
+  const items = ids.map(id => ({id, q:quality}));
+  if(!helper.ok){
+    for(const it of items) if(!pending.some(p => p.id === it.id && p.q === it.q)) pending.push(it);
+    renderJobs();
+    showSetup(`Запомнил ${pending.length} ${pending.length === 1 ? 'видео' : 'видео'}: скачаю, как только запустишь помощник`);
+    return;
+  }
+  try{
+    const r = await hcall('/download', {items});
+    const n = (r.jobs || []).length;
+    const where = location.hash === '#download' ? '' : ', прогресс в разделе «Скачивание видео»';
+    toast((n > 1 ? `В очередь: ${n} видео (${QL[quality]})` : `Качаю ${QL[quality]}`) + where);
+    kick();
+  }catch{ toast('Помощник не ответил, проверь его окно'); }
+}
+async function flushPending(){
+  if(!pending.length || !helper.ok) return;
+  const items = pending; pending = [];
+  try{ await hcall('/download', {items}); toast(`Помощник запущен, качаю ${items.length} видео`); kick(); }
+  catch{ pending = items.concat(pending); }
+}
+function onCardDownload(v){
+  const j = jobFor(v.id, quality);
+  if(j && ACTIVE.has(j.status)) return toast('Уже качается, прогресс в разделе «Скачивание видео»');
+  if(j && j.status === 'done') return hcall('/open', {job:j.id}).catch(() => toast('Помощник не ответил'));
+  startDownload([v.id]);
+}
+
+/* --- кнопка и строка «доступно» на карточке --- */
+function updateCardButton(v){
+  const b = v.el.querySelector('[data-act="dlVideo"]'); if(!b) return;
+  const j = jobFor(v.id, quality);
+  let t = `⬇ ${QL[quality]}`, cls = '', title = `Скачать в ${QL[quality]}`;
+  if(j && ACTIVE.has(j.status)){
+    cls = 'busy'; title = 'Качается';
+    t = j.status === 'queued' ? '⏳ в очереди' : j.status === 'starting' ? '⏳ готовлю…'
+      : j.status === 'merging' ? '⏳ склейка…' : j.status === 'converting' ? '⏳ в MP3…'
+      : `⏳ ${Math.round(j.pct * 100)}%`;
+  } else if(j && j.status === 'done'){ cls = 'done'; t = `✔ ${QL[quality]} · 📂`; title = 'Скачано. Нажми, чтобы показать в папке'; }
+  b.textContent = t; b.className = 'dlv ' + cls; b.title = title;
+}
+function renderAvail(v){
+  const el = v.el.querySelector('.avail'); if(!el) return;
+  const a = avail.get(v.id);
+  if(!helper.ok || !a || a.error){ el.textContent = ''; return; }
+  const p = [];
+  if(a.max_height) p.push('до ' + (a.max_height >= 2160 ? '4K' : a.max_height + 'p'));
+  const s = a.sizes && a.sizes[quality];
+  if(s){
+    const lbl = s.height && /^\d+$/.test(quality) && s.height < +quality ? `будет ${s.height}p` : QL[quality];
+    p.push(lbl + (s.bytes ? ' ≈ ' + fmtBytes(s.bytes) : ''));
+  }
+  if(a.duration) p.push(fmtEta(a.duration));
+  el.textContent = p.join(' · ');
+}
+function wantAvail(id){ if(!helper.ok || avail.has(id) || availQ.includes(id)) return; availQ.push(id); pumpAvail(); }
+function pumpAvail(){
+  while(helper.ok && availBusy < 2 && availQ.length){
+    const id = availQ.shift(); availBusy++;
+    hcall('/info?id=' + id, null, 90000).then(r => avail.set(id, r)).catch(() => {})
+      .finally(() => { availBusy--; const v = cards.get(id); if(v) renderAvail(v); pumpAvail(); });
+  }
+}
+function afterRender(v){ updateCardButton(v); renderAvail(v); wantAvail(v.id); }
+
+/* --- список загрузок --- */
+const rows = new Map();
+function rowFor(j){
+  let el = rows.get(j.id);
+  if(el) return el;
+  el = document.createElement('div');
+  el.className = 'dj'; el.dataset.job = j.id;
+  el.innerHTML = `<img loading="lazy" alt="" onerror="this.style.visibility='hidden'" src="https://i.ytimg.com/vi/${j.vid}/mqdefault.jpg">
+    <div class="dj-info"><div class="dj-title"></div><div class="dj-sub"></div><div class="dj-bar"><i></i></div></div>
+    <div class="dj-acts">
+      <button data-a="open" title="Показать в папке">📂</button>
+      <button data-a="retry" title="Попробовать ещё раз">↻</button>
+      <button data-a="cancel" title="Отменить">✕</button>
+    </div>`;
+  rows.set(j.id, el);
+  return el;
+}
+function subText(j){
+  const q = QL[j.q] || j.q;
+  switch(j.status){
+    case 'queued': return `${q} · в очереди`;
+    case 'starting': return `${q} · получаю ссылки на видео…`;
+    case 'downloading': {
+      const p = [q, Math.round(j.pct * 100) + '%'];
+      if(j.total) p.push(`${fmtBytes(j.done)} из ${fmtBytes(j.total)}`);
+      if(j.speed) p.push(fmtBytes(j.speed) + '/с');
+      if(j.eta != null) p.push('~' + fmtEta(j.eta));
+      return p.join(' · ');
+    }
+    case 'merging': return `${q} · склеиваю видео и звук…`;
+    case 'converting': return `${q} · конвертирую в MP3…`;
+    case 'done': return `${q} · ${fmtBytes(j.size)}${j.file ? ' · ' + j.file : ''}`;
+    case 'cancelled': return `${q} · отменено`;
+    case 'error': return j.error || 'Ошибка';
+  }
+  return q;
+}
+function renderJobs(){
+  const list = [...helper.jobs].reverse();
+  const box = $('#dlList');
+  const alive = new Set(list.map(j => j.id));
+  for(const [id, el] of rows) if(!alive.has(id)){ el.remove(); rows.delete(id); }
+  list.forEach((j, i) => {
+    const el = rowFor(j);
+    if(box.children[i] !== el) box.insertBefore(el, box.children[i] || null);
+    el.className = `dj ${j.status}` + (j.status === 'merging' || j.status === 'converting' || j.status === 'starting' ? ' busy' : '');
+    const t = titleOf(j.vid, j);
+    const tt = el.querySelector('.dj-title'); if(tt.textContent !== t) tt.textContent = t;
+    tt.title = j.status === 'done' ? 'Показать в папке' : t;
+    el.querySelector('.dj-sub').textContent = subText(j);
+    el.querySelector('.dj-sub').title = j.file || j.error || '';
+    el.querySelector('.dj-bar i').style.width = (j.status === 'done' ? 100 : j.status === 'error' || j.status === 'cancelled' ? 0 : j.pct * 100) + '%';
+    el.querySelector('[data-a="open"]').classList.toggle('hidden', j.status !== 'done');
+    el.querySelector('[data-a="retry"]').classList.toggle('hidden', !(j.status === 'error' || j.status === 'cancelled'));
+    el.querySelector('[data-a="cancel"]').classList.toggle('hidden', !ACTIVE.has(j.status));
+  });
+  const c = s => helper.jobs.filter(j => s.includes(j.status)).length;
+  const running = c(['starting', 'downloading', 'merging', 'converting']), queued = c(['queued']), done = c(['done']), bad = c(['error']);
+  const speed = helper.jobs.reduce((a, j) => a + (j.status === 'downloading' ? j.speed || 0 : 0), 0);
+  const p = [];
+  if(running) p.push(`Качается: <b>${running}</b>`);
+  if(queued) p.push(`в очереди: <b>${queued}</b>`);
+  if(speed) p.push(`<b>${fmtBytes(speed)}/с</b>`);
+  if(done) p.push(`готово: <b>${done}</b>`);
+  if(bad) p.push(`с ошибкой: <b>${bad}</b>`);
+  if(pending.length) p.unshift(`Ждут запуска помощника: <b>${pending.length}</b>`);
+  $('#dlSum').innerHTML = p.join(' · ');
+  $('#dlSum').classList.toggle('hidden', !p.length);
+  $('#dlEmpty').classList.toggle('hidden', helper.jobs.length > 0);
+  const active = helper.jobs.filter(j => ACTIVE.has(j.status)).length + pending.length;
+  $('#tabBadge').textContent = active; $('#tabBadge').classList.toggle('hidden', !active);
+  // названия из загрузок — в историю, если там их ещё нет
+  for(const j of helper.jobs){
+    const h = j.title && history.find(h => h.id === j.vid);
+    if(h && !h.title){ h.title = j.title; saveHistory(); renderHistory(); }
+  }
+  $('#dlClear').disabled = !helper.jobs.some(j => !ACTIVE.has(j.status));
+}
+$('#dlList').onclick = async e => {
+  const row = e.target.closest('.dj'); if(!row) return;
+  const j = helper.jobs.find(x => x.id === row.dataset.job); if(!j) return;
+  const a = e.target.closest('[data-a]')?.dataset.a || (e.target.closest('.dj-title') && j.status === 'done' ? 'open' : null);
+  try{
+    if(a === 'open') await hcall('/open', {job:j.id});
+    if(a === 'cancel'){ await hcall('/cancel', {job:j.id}); kick(); }
+    if(a === 'retry'){ await hcall('/download', {items:[{id:j.vid, q:j.q}]}); kick(); }
+  }catch{ toast('Помощник не ответил'); }
+};
+$('#dlAll').onclick = () => {
+  if(!cards.size) return toast('В разделе «Видео-инфо» пока нет видео');
+  const ids = [...cards.keys()].filter(id => !hasJob(id, quality));
+  if(!ids.length) return toast(`Все видео уже скачаны или качаются в ${QL[quality]}`);
+  startDownload(ids);
+};
+$('#dlOpen').onclick = () => helper.ok ? hcall('/open', {}).catch(() => toast('Помощник не ответил')) : showSetup();
+$('#dlClear').onclick = async () => { try{ await hcall('/clear', {}); kick(); }catch{} };
+
+/* --- файлы помощника --- */
+const START_BAT = [
+  '@echo off', 'cd /d "%~dp0"', 'title YT Extractor helper',
+  'where py >nul 2>nul',
+  'if %errorlevel%==0 (',
+  '  py -3 ytx_helper.py %*',
+  ') else (',
+  '  where python >nul 2>nul',
+  '  if errorlevel 1 (',
+  '    echo Python not found. Install it from python.org and tick "Add python.exe to PATH".',
+  '    start https://www.python.org/downloads/',
+  '  ) else (',
+  '    python ytx_helper.py %*',
+  '  )',
+  ')', 'pause', ''
+].join('\r\n');
+$('#getPy').onclick = () => download('ytx_helper.py', $('#helperPy').textContent.replace(/^\s*\n/, ''), 'text/x-python;charset=utf-8');
+$('#getBat').onclick = () => download('start.bat', START_BAT, 'application/octet-stream');
+
+/* --- связь с помощником --- */
+function renderDl(){
+  const on = helper.ok, i = helper.info || {};
+  const c = $('#conn');
+  c.classList.toggle('on', on);
+  c.querySelector('span').textContent = on ? `Помощник подключён · yt-dlp ${i.ytdlp || ''}` : 'Помощник не запущен';
+  c.title = on ? `Папка: ${i.dir}` : '';
+  $('#dlSetup').classList.toggle('hidden', on);
+  const w = [];
+  if(on && !i.ffmpeg) w.push('Нет ffmpeg: видео 1080p и выше не склеятся со звуком. Закрой окно помощника и запусти снова, он поставит ffmpeg сам.');
+  if(on && !i.js) w.push('Нет JS-движка (deno): YouTube может отдать не все качества. Перезапусти помощник, он поставит deno сам.');
+  $('#dlWarn').innerHTML = w.map(t => `<div class="warnbox">${esc(t)}</div>`).join('');
+  $('#dlOpen').title = on ? i.dir : '';
+  renderJobs();
+  cards.forEach(updateCardButton);
+}
+function onConnect(){
+  if(helper.seen) toast('Помощник снова на связи'); else if(document.visibilityState === 'visible') toast('Помощник подключён');
+  helper.seen = true;
+  cards.forEach(v => { renderAvail(v); wantAvail(v.id); });
+  flushPending();
+}
+async function tick(){
+  clearTimeout(helper.timer);
+  let next = 3000;
+  try{
+    if(!helper.ok){
+      const p = await hcall('/ping', null, 2500);
+      if(!p || p.app !== 'ytx-helper') throw 0;
+      helper.info = p; helper.ok = true;
+      const j = await hcall('/jobs'); helper.jobs = j.jobs || [];
+      onConnect();
+    } else {
+      const j = await hcall('/jobs', null, 4000); helper.jobs = j.jobs || [];
+    }
+    next = helper.jobs.some(j => ACTIVE.has(j.status)) ? 700 : 2500;
+  }catch{
+    if(helper.ok) toast('Помощник отключился');
+    helper.ok = false;
+    next = 3000;
+  }
+  if(document.hidden) next = Math.max(next, 4000);
+  renderDl();
+  helper.timer = setTimeout(tick, next);
+}
+function kick(){ clearTimeout(helper.timer); helper.timer = setTimeout(tick, 120); }
+document.addEventListener('visibilitychange', () => { if(!document.hidden) kick(); });
+
+showTab(location.hash ? location.hash.slice(1) : store.get('ytx-tab', 'info'));
+if(!location.hash && store.get('ytx-tab', 'info') === 'download') window.history.replaceState(null, '', '#download');
+renderQuality();
+renderDl();
+tick();
 
 renderHistory();
 updateCount();
